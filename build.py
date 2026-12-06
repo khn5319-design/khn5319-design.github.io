@@ -29,6 +29,7 @@ def head(title, desc, canonical=None, extra_head=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="naver-site-verification" content="5f724c91323ea11aaa43d6446712a82b91f2fb54" />
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}">
