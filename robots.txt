@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khn5319-design.github.io/sitemap.xml
