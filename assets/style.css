@@ -905,6 +905,13 @@ a.tag:hover { background: #dbe6ff; }
 }
 
 /* ---------- larger screens ---------- */
+@media (max-width: 359px) {
+  .brand { font-size: 14px; gap: 8px; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 8px; font-size: 12.5px; }
+  .site-nav { font-size: 12.5px; }
+  .site-nav a { padding: 8px 7px; }
+}
+
 @media (max-width: 559px) {
   .hero-region,
   .hero-sep-region { display: none; }
