@@ -193,6 +193,7 @@ INDEX_SCRIPT = """<script>
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
       apply(chip.getAttribute("data-filter"), chip);
+      chip.scrollIntoView({ block: "nearest", inline: "center" });
     });
   });
 
@@ -201,7 +202,10 @@ INDEX_SCRIPT = """<script>
     var target = chips.filter(function (chip) {
       return chip.getAttribute("data-filter") === m[1];
     })[0];
-    if (target) apply(m[1], target);
+    if (target) {
+      apply(m[1], target);
+      target.scrollIntoView({ block: "nearest", inline: "center" });
+    }
   }
 })();
 </script>"""
@@ -274,8 +278,8 @@ def build_index(posts, read_map):
     <div class="hero-meta">
       <span class="hero-stat"><strong>{total}</strong>편의 기록</span>
       <span class="hero-sep" aria-hidden="true"></span>
-      <span>서울 · 경기 · 수도권</span>
-      <span class="hero-sep" aria-hidden="true"></span>
+      <span class="hero-region">서울 · 경기 · 수도권</span>
+      <span class="hero-sep hero-sep-region" aria-hidden="true"></span>
       <span>최근 업데이트 {newest}</span>
     </div>
     <div class="filters" role="group" aria-label="태그로 글 걸러보기">
