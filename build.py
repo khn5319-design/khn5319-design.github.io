@@ -162,6 +162,7 @@ INDEX_SCRIPT = """<script>
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
   var cards = Array.prototype.slice.call(document.querySelectorAll("#postList .card"));
   var status = document.getElementById("filterStatus");
+  var list = document.getElementById("postList");
   if (!chips.length) return;
 
   function apply(tag, active) {
@@ -181,6 +182,7 @@ INDEX_SCRIPT = """<script>
         card.setAttribute("hidden", "");
       }
     });
+    if (list) list.classList.toggle("single", shown === 1);
     if (status) {
       status.textContent = (!tag || tag === "all") ? "전체 " + shown + "편" : "#" + tag + " " + shown + "편";
     }

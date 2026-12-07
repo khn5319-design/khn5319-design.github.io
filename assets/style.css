@@ -380,6 +380,14 @@ a { color: inherit; text-decoration: none; }
 
 .card .tags { margin-top: auto; padding-top: 14px; }
 
+/* a filtered result that leaves one card: centre it instead of leaving a hole */
+.post-list.single .card:not(.card--featured) {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     transform: translateY(-3px);
@@ -441,8 +449,8 @@ a.tag:hover { background: #dbe6ff; }
   right: 0;
   bottom: 0;
   left: 0;
-  height: 72px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 68%, #fff 100%);
+  height: 56px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.92) 82%, #fff 100%);
   pointer-events: none;
 }
 
