@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>responsive preview</title>
+<style>
+  body { margin: 0; background: #2b3440; font-family: system-ui, sans-serif; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: #111827; color: #cbd5e1; font-size: 12px; }
+  .bar a { color: #93c5fd; }
+  .stage { padding: 12px; }
+  iframe { display: block; width: 390px; height: 9000px; border: 0; background: #fff; box-shadow: 0 0 0 1px #000; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span id="label">390px</span>
+  <a href="?p=/">홈</a>
+  <a href="?p=/about.html">소개</a>
+  <a href="?p=/posts/gangnam-20-percent.html">강남 20%</a>
+  <a href="?p=/posts/seoul-94weeks.html">서울 94주</a>
+</div>
+<div class="stage"><iframe id="f" title="preview"></iframe></div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var p = q.get("p") || "/";
+  var w = parseInt(q.get("w") || "390", 10);
+  var f = document.getElementById("f");
+  f.style.width = w + "px";
+  f.src = p;
+  document.getElementById("label").textContent = w + "px · " + p;
+</script>
+</body>
+</html>
