@@ -10,7 +10,7 @@
 <meta property="og:description" content="서울·경기·수도권 부동산 시장 흐름과 청약 공고를 실데이터 지도와 비교표로 정리합니다.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="오늘의 부동산·청약 노트">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=633c65f9">
 <link rel="alternate" type="application/rss+xml" title="오늘의 부동산·청약 노트" href="/feed.xml">
 <link rel="canonical" href="https://khn5319-design.github.io/">
 
@@ -164,6 +164,19 @@
       chip.scrollIntoView({ block: "nearest", inline: "center" });
     });
   });
+
+  var filterBar = document.querySelector(".filters");
+  var hero = document.querySelector(".hero");
+  function updateFade() {
+    if (!filterBar || !hero) return;
+    var atEnd = filterBar.scrollLeft + filterBar.clientWidth >= filterBar.scrollWidth - 2;
+    hero.classList.toggle("filters-end", atEnd);
+  }
+  if (filterBar) {
+    filterBar.addEventListener("scroll", updateFade, { passive: true });
+    window.addEventListener("resize", updateFade);
+    updateFade();
+  }
 
   var m = decodeURIComponent(location.hash || "").match(/^#tag=(.+)$/);
   if (m) {

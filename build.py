@@ -4,6 +4,7 @@
 content/posts.json + content/<slug>.html -> index.html, posts/*.html, sitemap.xml, feed.xml
 실행: python3 build.py
 """
+import hashlib
 import html
 import json
 import math
@@ -22,6 +23,8 @@ SITE = CONFIG["site_name"]
 TAGLINE = CONFIG["tagline"]
 BASE = CONFIG["base_url"].rstrip("/")
 AUTHOR = CONFIG["author"]
+# 스타일시트 캐시 무효화용 콘텐츠 해시
+CSS_VERSION = hashlib.sha1((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]
 
 # 읽기 속도: 한국어 산문 기준 분당 약 500자(공백 제외)
 READ_CHARS_PER_MIN = 500
@@ -46,7 +49,7 @@ def head(title, desc, canonical=None, extra_head="", page_class="", progress=Fal
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{html.escape(SITE)}">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_VERSION}">
 <link rel="alternate" type="application/rss+xml" title="{html.escape(SITE)}" href="/feed.xml">{canonical_tag}
 {extra_head}
 <script>document.documentElement.classList.add("js");</script>
@@ -198,6 +201,19 @@ INDEX_SCRIPT = """<script>
       chip.scrollIntoView({ block: "nearest", inline: "center" });
     });
   });
+
+  var filterBar = document.querySelector(".filters");
+  var hero = document.querySelector(".hero");
+  function updateFade() {
+    if (!filterBar || !hero) return;
+    var atEnd = filterBar.scrollLeft + filterBar.clientWidth >= filterBar.scrollWidth - 2;
+    hero.classList.toggle("filters-end", atEnd);
+  }
+  if (filterBar) {
+    filterBar.addEventListener("scroll", updateFade, { passive: true });
+    window.addEventListener("resize", updateFade);
+    updateFade();
+  }
 
   var m = decodeURIComponent(location.hash || "").match(/^#tag=(.+)$/);
   if (m) {
