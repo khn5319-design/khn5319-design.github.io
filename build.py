@@ -26,6 +26,21 @@ AUTHOR = CONFIG["author"]
 # 스타일시트 캐시 무효화용 콘텐츠 해시
 CSS_VERSION = hashlib.sha1((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]
 
+# Google Analytics 4 측정 ID (config.json의 ga_measurement_id, 비어 있으면 스니펫을 넣지 않는다)
+GA_MEASUREMENT_ID = (CONFIG.get("ga_measurement_id") or "").strip()
+GA_SNIPPET = (
+    f'''<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_MEASUREMENT_ID}');
+</script>'''
+    if GA_MEASUREMENT_ID
+    else ""
+)
+
 # 읽기 속도: 한국어 산문 기준 분당 약 500자(공백 제외)
 READ_CHARS_PER_MIN = 500
 
@@ -43,6 +58,7 @@ def head(title, desc, canonical=None, extra_head="", page_class="", progress=Fal
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="naver-site-verification" content="5f724c91323ea11aaa43d6446712a82b91f2fb54" />
+{GA_SNIPPET}
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}">
